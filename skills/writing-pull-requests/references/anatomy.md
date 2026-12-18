@@ -1,4 +1,4 @@
-<!-- Last updated: 2026-12-18T10:46+10:00 -->
+<!-- Last updated: 2026-12-18T12:26+10:00 -->
 
 # Anatomy of a pull request description
 
@@ -61,12 +61,6 @@ GitHub's self-review:
 Google:
 
 > The CL should include related test code.
-
-### Start at and Skip
-
-The first and last bullets of What changed. GitHub:
-
-> Guidance is especially helpful when a pull request touches many files or requires a specific review order.
 
 ### Issue line
 

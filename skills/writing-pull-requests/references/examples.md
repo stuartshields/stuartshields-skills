@@ -1,4 +1,4 @@
-<!-- Last updated: 2026-12-18T10:46+10:00 -->
+<!-- Last updated: 2026-12-18T12:26+10:00 -->
 
 # Worked examples
 
@@ -41,7 +41,7 @@ Fixes #1841
 - For the reviewer: try a post whose excerpt is a single long word, which the tests do not cover.
 ```
 
-The invented parts are the test counts, the excerpt count and the issue number. The shape around them is the point. One file changed, so there is no Start at bullet: the Files tab already routes the reviewer.
+The invented parts are the test counts, the excerpt count and the issue number. The shape around them is the point.
 
 The title goes in GitHub's title field. In a text-only file, it takes its own `Title:` line.
 
@@ -63,10 +63,8 @@ Title: `Retry failed webhook deliveries with exponential backoff`
 Refs #1877
 
 ## What changed
-- **Start at** the retry decision in the dispatcher.
 - **Retries:** 5xx responses and connection timeouts retry after 2s, 8s, then 32s.
 - **Dead letters:** an event that fails all three retries moves to the dead-letter table.
-- **Skip** the test snapshots, which are regenerated.
 
 ## Why
 - Any non-2xx was terminal, so events sent while an endpoint returned 503 during a deploy were discarded.
@@ -102,11 +100,9 @@ Title: `Split Order into OrderTotals, OrderTaxes, OrderShipping and OrderPersist
 
 ```markdown
 ## What changed
-- **Start at** OrderTotals, the only class whose logic changed.
 - **OrderTotals:** computes totals from the line items passed in, rather than loading them from the database.
 - **Moved unchanged:** the methods of OrderTaxes, OrderShipping and OrderPersistence.
 - **New:** an interface for each class, so checkout tests can use in-memory doubles.
-- **Skip** the unit tests for the new interfaces.
 
 ## Why
 - Totals and saving sat in one class, so every checkout test needed a seeded database.
@@ -125,8 +121,6 @@ The 1,000-line figure is Google's and real. Every other number here is invented,
 
 The body carries no size warning. At 1,840 lines across 34 files the change is over Google's 1,000-line limit, so the reply to the user states the count and proposes four PRs, one per class. In this invented scenario the user keeps it as one and gives the reason, which goes under Why. That is step 4 of the skill: the split proposal goes to the user, and the body describes the change as the user chose to ship it.
 
-The Start at and Skip bullets do the routing. A 34-file diff where 30 files are verbatim moves is reviewable once someone knows which four are not.
-
 ## The shapes to reuse
 
 This table is the part to carry into real work. Nothing above it is.
@@ -136,7 +130,6 @@ This table is the part to carry into real work. Nothing above it is.
 | Imperative title | What a reader sees in the merge log |
 | Issue line | Closes the issue only where merging finishes it |
 | `## What changed`, one bullet per area | The intent the diff cannot show |
-| `**Start at**` / `**Skip**` bullets | The routing that saves the most time |
 | `## Why`, one bullet per concern | The problem the change solves |
 | `Shortcoming:` bullet | What a reviewer would otherwise have to find |
 | `## How to verify`, `command → result` | Evidence, not a claim |

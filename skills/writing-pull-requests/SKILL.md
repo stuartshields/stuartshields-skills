@@ -9,7 +9,7 @@ hooks:
           command: "sh -c 'g=$HOME/.claude/skills/writing-pull-requests/scripts/prose-tells-guard.sh; [ -x \"$g\" ] && exec \"$g\"; exit 0'"
 ---
 
-<!-- Last updated: 2026-12-18T11:56+10:00 -->
+<!-- Last updated: 2026-12-18T12:26+10:00 -->
 
 # Writing pull requests
 
@@ -32,7 +32,7 @@ that repeats a fact or adds none.
 webhook dispatcher", not `src/Queue/Dispatcher.php:88`. The Files tab already
 lists every path. A path says where something is but not what it does, so the
 reader still has to open the file to learn why it matters. This holds in every
-section, including the title and the Start at bullet. Name a function or class only
+section, including the title. Name a function or class only
 where the reviewer needs that name to find the code.
 
 ## Output contract
@@ -132,12 +132,7 @@ What changed and How to verify are always there. On a trivial change Why shrinks
 
 **Issue line.** The first line, above the headings, and only where there is an issue. A closing keyword only where merging finishes the issue. Otherwise reference it plainly (`Refs #123`), so merging does not close work still open.
 
-**What changed.** What is different for the site's users or the code's callers, not a file listing. A reviewer has the file list on the Files tab and cannot get the intent anywhere else. Give each area a bold label when there are several. Where the diff has more than one file worth reading, open the section with a **Start at** bullet and close it with a **Skip** bullet. The Skip bullet is the one people omit:
-
-```markdown
-- **Start at** the retry decision in the webhook dispatcher.
-- **Skip** the test snapshots, which are regenerated.
-```
+**What changed.** What is different for the site's users or the code's callers, not a file listing. A reviewer has the file list on the Files tab and cannot get the intent anywhere else. Give each area a bold label when there are several.
 
 **Why.** One bullet per concern, giving the problem it solves. Give the standing reason, not the route you took to it. The why is "post metadata belongs to the template that frames it". The chronology is "we narrowed the scope after the first pass", which is invisible in the diff and useless to a reviewer. Give any shortcoming a bullet of its own: it gets a faster review than leaving a reviewer to find the gap. Summarise what a linked document decided rather than linking it alone, because access restrictions and retention policies outlive the link.
 
