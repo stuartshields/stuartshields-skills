@@ -1,4 +1,4 @@
-<!-- Last updated: 2026-10-21T17:41+10:00 -->
+<!-- Last updated: 2026-12-18T12:26+10:00 -->
 
 # Anatomy of a pull request description
 
@@ -27,6 +27,8 @@ The shape to copy:
 A scope prefix, an imperative verb, a specific object.
 
 ## Body
+
+The bullet-only shape, the issue line above the headings and the After merging section come from Human Made's `pr-description` skill (`humanmade/ai-skills`, `skills/pr-description/SKILL.md`, read 2026-12-18): "brief Markdown bullets saying what changed for the site or its users", "one line per bullet where possible", and "two bullets is often enough" for a small change.
 
 ### What changed
 
@@ -60,27 +62,15 @@ Google:
 
 > The CL should include related test code.
 
-### Where to start
-
-GitHub:
-
-> Guidance is especially helpful when a pull request touches many files or requires a specific review order.
-
-### Risk and how to revert
-
-Anthropic, on the Claude Code team's own PR template:
-
-> The PR template asks how the change was tested and how to undo it.
-
-And in its recommendations:
-
-> Require CI, and add "Testing", "Risk" and "How to revert" to your PR template.
-
-### Linked issues
+### Issue line
 
 GitHub:
 
 > Use issue-closing keywords when a pull request should close an issue after merging.
+
+### After merging
+
+Human Made's `pr-description` skill, on steps that live only in the commits or the conversation: "Put it under **After merging**, so the release PR picks it up."
 
 ## Scope
 
@@ -98,9 +88,9 @@ GitHub:
 
 ## Sources
 
-Quotes verified against the live pages on 2026-09-28, and the Anthropic quotes on 2026-10-17.
+Quotes verified against the live pages on 2026-09-28, and the Human Made quotes on 2026-12-18.
 
 - https://google.github.io/eng-practices/review/developer/cl-descriptions.html
 - https://google.github.io/eng-practices/review/developer/small-cls.html
 - https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes
-- https://claude.dev/blog/solving-code-review-at-anthropic/
+- https://github.com/humanmade/ai-skills/blob/main/skills/pr-description/SKILL.md

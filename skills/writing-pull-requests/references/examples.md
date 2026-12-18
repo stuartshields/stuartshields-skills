@@ -1,4 +1,4 @@
-<!-- Last updated: 2026-10-21T17:41+10:00 -->
+<!-- Last updated: 2026-12-18T12:26+10:00 -->
 
 # Worked examples
 
@@ -6,7 +6,7 @@ Three constructed descriptions, at three sizes, each paired with the weak versio
 
 ## Read these for shape, never for content
 
-**Every repository, file path, line number, test count, timing, issue number and event count below is invented.** None of it was observed. These show where each part of a description sits and what a filled-in part reads like.
+**Every repository, file path, line number, test count, timing, issue number and event count below is invented.** None of it was observed. These show where each section of a description sits and what a filled-in bullet reads like.
 
 Take the structure. Take none of the figures.
 
@@ -24,59 +24,64 @@ Google names this one: "'Fix bug' is an inadequate CL description. What bug? Wha
 
 **After**
 
+Title: `Trim excerpts on word boundaries before applying the length cap`
+
 ```markdown
-Trim the excerpt on word boundaries rather than character count.
-
-`wp_trim_words()` was being called after a `substr()` that had already cut the
-string mid-word, so the final token was discarded as a fragment. Archive
-listings lost the last word of every excerpt.
-
-Swapped the order: trim to words first, then apply the length cap.
-
-**How to verify**
-`composer test -- --filter ExcerptTest` returns `12 passed, 0 failed`.
-Manual check on `/blog/` shows full final words on all 10 excerpts.
-
 Fixes #1841
+
+## What changed
+- Excerpts are trimmed to whole words before the length cap, so archive listings keep each excerpt's last word.
+
+## Why
+- The length cap cut the string mid-word, and the word trim then dropped the fragment.
+
+## How to verify
+- `composer test -- --filter ExcerptTest` → 12 passed, 0 failed.
+- `/blog/` checked by hand → all 10 excerpts end on a full word.
+- For the reviewer: try a post whose excerpt is a single long word, which the tests do not cover.
 ```
 
-The invented parts are the test counts, the excerpt count and the issue number. The shape around them is the point. One file changed, so there is no Start at line: the Files tab already routes the reviewer.
+The invented parts are the test counts, the excerpt count and the issue number. The shape around them is the point.
 
-The title is the first line of the body here because GitHub takes it separately. In a text-only file, it takes its own `Title:` line.
+The title goes in GitHub's title field. In a text-only file, it takes its own `Title:` line.
 
 ## Medium: a feature with a trade-off
 
-**Body**
+**Before**
 
 ```markdown
-Add exponential backoff retries to the webhook dispatcher.
-
-Endpoints that returned 503 during a deploy had their events discarded, because
-the dispatcher treated any non-2xx as terminal. Roughly 400 events were lost in
-the March window.
-
-The dispatcher now retries on 5xx and on connection timeouts, backing off
-2s / 8s / 32s, then moves the event to the dead-letter table. 4xx stays
-terminal, since a 422 will not become valid on a retry.
-
-**Shortcoming:** retry state lives in Redis, so a Redis restart mid-backoff
-loses the pending retries. Making it durable needs a schema change, tracked in
-#1902.
-
-**How to verify**
-`composer test -- --group queue` returns `38 passed, 0 failed`.
-`wp queue:dispatch --dry-run` against the staging endpoint shows three retries
-then a dead-letter row.
-
-**Start at** the retry decision in the dispatcher, then the backoff schedule.
-**Skip** the test snapshots, which are regenerated.
-
-Refs #1877
+Add retries to webhooks. Should stop us losing events during deploys.
 ```
 
-The shortcoming paragraph is the part most descriptions omit. Google asks for it plainly: "If there are any shortcomings to the approach, they should be mentioned." Stating one gets a faster review than leaving a reviewer to find it.
+It says what without saying how, and "should stop" is a hope with no check behind it.
 
-Note `Refs #1877`, not `Closes #1877`. In this invented scenario the issue covers durable retry state too, so merging would not finish it.
+**After**
+
+Title: `Retry failed webhook deliveries with exponential backoff`
+
+```markdown
+Refs #1877
+
+## What changed
+- **Retries:** 5xx responses and connection timeouts retry after 2s, 8s, then 32s.
+- **Dead letters:** an event that fails all three retries moves to the dead-letter table.
+
+## Why
+- Any non-2xx was terminal, so events sent while an endpoint returned 503 during a deploy were discarded.
+- 4xx responses are not retried, because a 422 will not become valid on a retry.
+- Shortcoming: a Redis restart mid-backoff loses pending retries, because retry state lives in Redis.
+- Making retry state durable needs a schema change, tracked in #1902.
+
+## How to verify
+- `composer test -- --group queue` → 38 passed, 0 failed.
+- `wp queue:dispatch --dry-run` against a staging endpoint returning 503 → retries at 2s, 8s and 32s, then a dead-letter row.
+- Not checked: retries after a connection timeout.
+- For the reviewer: point a webhook at an endpoint that never answers, and expect three retries then a dead-letter row.
+```
+
+The shortcoming bullet is the one most descriptions omit. Google asks for it plainly: "If there are any shortcomings to the approach, they should be mentioned." Stating one gets a faster review than leaving a reviewer to find it.
+
+Note `Refs #1877`, not `Fixes #1877`. In this invented scenario the issue covers durable retry state too, so merging would not finish it.
 
 ## Large: over the size threshold
 
@@ -91,34 +96,30 @@ Three faults. "Moving code from A to B." is on Google's list of similarly bad de
 
 **After**
 
+Title: `Split Order into OrderTotals, OrderTaxes, OrderShipping and OrderPersistence`
+
 ```markdown
-Extract Order into OrderTotals, OrderTaxes, OrderShipping and OrderPersistence.
+## What changed
+- **OrderTotals:** computes totals from the line items passed in, rather than loading them from the database.
+- **Moved unchanged:** the methods of OrderTaxes, OrderShipping and OrderPersistence.
+- **New:** an interface for each class, so checkout tests can use in-memory doubles.
 
-**Size warning: 1,840 lines across 34 files.** That is over Google's
-1,000-line limit. 1,310 lines move existing methods unchanged. The other 530
-are new interfaces and their tests. It could ship as four PRs, one per class.
+## Why
+- Totals and saving sat in one class, so every checkout test needed a seeded database.
+- Ships as one PR because all four classes are built by the Order constructor, so a partial split leaves checkout broken between merges.
+- Shortcoming: OrderTaxes still reads the global tax config instead of taking it as a constructor argument.
+- Passing the config in touches the admin screens, so it waits for its own PR.
 
-**Why now:** totals and saving sat in one class, so every checkout test needed
-a seeded database. The suite took 4 minutes. It now takes 40 seconds.
-
-**Shortcoming:** OrderTaxes still reaches for the global tax config rather than
-taking it as a constructor argument. Changing that touches the admin screens.
-
-**How to verify**
-`composer test` returns `412 passed, 0 failed` (was 412 before, unchanged).
-`composer test -- --group checkout` runs in 41s, down from 4m 06s.
-
-**Start at** OrderTotals, the only class whose logic changed.
-**Skim** the other three. Their methods moved unchanged, and
-`git diff -M --stat` shows them as renames.
-**Skip** the new unit tests for the extracted interfaces.
+## How to verify
+- `composer test` → 412 passed, 0 failed, the same 412 as on the base.
+- `composer test -- --group checkout` → 41s, down from 4m 06s.
+- `git diff -M --stat` → the three moved classes show as renames.
+- For the reviewer: save an order in the admin, since the tests now reach saving only through a double.
 ```
 
 The 1,000-line figure is Google's and real. Every other number here is invented, and they are internally consistent only because a worked example that contradicts itself teaches the wrong lesson.
 
-The size warning proposes a split rather than apologising for the absence of one. That is the behaviour step 4 of the skill asks for: the description names the problem and hands the decision back.
-
-The reviewer routing does the other half. A 34-file diff where 30 files are verbatim moves is reviewable once someone knows which four are not.
+The body carries no size warning. At 1,840 lines across 34 files the change is over Google's 1,000-line limit, so the reply to the user states the count and proposes four PRs, one per class. In this invented scenario the user keeps it as one and gives the reason, which goes under Why. That is step 4 of the skill: the split proposal goes to the user, and the body describes the change as the user chose to ship it.
 
 ## The shapes to reuse
 
@@ -127,11 +128,15 @@ This table is the part to carry into real work. Nothing above it is.
 | Line | Purpose |
 |---|---|
 | Imperative title | What a reader sees in the merge log |
-| Why paragraph | The problem the change solves |
-| `**Shortcoming:**` | What a reviewer would otherwise have to find |
-| `**How to verify**` + output | Evidence, not a claim |
-| `**Start at**` / `**Skip**` | The routing that saves the most time |
-| Size warning + proposed split | Where the diff is over threshold |
+| Issue line | Closes the issue only where merging finishes it |
+| `## What changed`, one bullet per area | The intent the diff cannot show |
+| `## Why`, one bullet per concern | The problem the change solves |
+| `Shortcoming:` bullet | What a reviewer would otherwise have to find |
+| `## How to verify`, `command → result` | Evidence, not a claim |
+| `Not checked:` bullet | A behaviour no check covered |
+| `For the reviewer:` bullet | A check worth running that you did not |
+| Split proposal, in the reply | Where the diff is over threshold |
+| Why bullet for shipping as one | Where the user keeps it together anyway |
 
 ## Sources
 
