@@ -9,7 +9,7 @@ hooks:
           command: "sh -c 'g=$HOME/.claude/skills/writing-pull-requests/scripts/prose-tells-guard.sh; [ -x \"$g\" ] && exec \"$g\"; exit 0'"
 ---
 
-<!-- Last updated: 2026-10-19T16:48+10:00 -->
+<!-- Last updated: 2026-12-18T11:56+10:00 -->
 
 # Writing pull requests
 
@@ -38,7 +38,7 @@ where the reviewer needs that name to find the code.
 
 ## Output contract
 
-**"Write the PR", "raise a PR" and "open a PR" all mean open it.** Check step 1's `PUSHABLE` verdict first. On `PUSHABLE: NO`, say why in one line and stop, because the missing remote or the failed auth is what the user fixes first. Otherwise run `gh pr create --title "<title>" --body-file <file>`, or `gh pr edit` where step 1 found a PR already open, and reply with the URL.
+**"Write the PR", "raise a PR" and "open a PR" all mean open it.** Check step 1's `PUSHABLE` verdict first. On `PUSHABLE: NO`, say why in one line and stop, because the missing remote or the failed auth is what the user fixes first. Otherwise run `gh pr create --title "<title>" --body-file <file>`, or `gh pr edit` where step 1 found a PR already open, and reply with the URL. Both take `--attach './shot.png#Alt text'` for each image the body references as `![alt](./shot.png)`: gh uploads it and rewrites the reference, resolving the path from the body file's directory.
 
 **Write a file instead of opening only when the user asks for the text alone.** "Don't open it", "just the text" and "write it as text" ask for that, and so does a question like "what should the PR say". Write to `/tmp/pr-<repo>-<branch>.md`, with any `/` in the branch name replaced by `-`. Outside the repo, the file cannot be committed, and the user reads it there before pasting it into GitHub. The first line is `Title: <title>`, then a blank line, then the body as raw CommonMark. Reply with the path, and run no `gh` command. On `PUSHABLE: NO`, add one line saying the branch cannot be pushed yet.
 
@@ -103,7 +103,7 @@ A commit message stays a label. A commit that grows into three paragraphs is a P
 
 Open the file and read it. The script prints its headings, and the headings are the least of it. The instruction for each section sits in an HTML comment beneath it, and that is where a team states what it wants and what will reject the PR.
 
-Its sections replace the five below, in its order, under its headings, including any rule it states about the title. Fill every one. Where a section does not apply, say why in a clause rather than deleting the heading: a missing heading reads as an oversight, an answered one reads as a decision. One exception: a section only a human can supply, such as screenshots, a recording or a demo link. Leave the heading with nothing beneath it. Prose explaining why you attached no screenshot is addressed to the person who has to attach it, and it occupies the space the screenshot goes in.
+Its sections replace the five below, in its order, under its headings, including any rule it states about the title. Fill every one. Where a section does not apply, say why in a clause rather than deleting the heading: a missing heading reads as an oversight, an answered one reads as a decision. One exception: a section only a human can supply, such as a recording on a device, a demo link, or a screenshot of something you cannot render. Leave the heading with nothing beneath it. Screenshots you can render are not that exception: capture them from the base branch and this one, at the same state and width, and attach them with `--attach`. Prose explaining why you attached no screenshot is addressed to the person who has to attach it, and it occupies the space the screenshot goes in.
 
 The five parts below are the fallback for a repo with no template. They are also the standard for what the content inside a template's headings has to do, whatever those headings are called. Where a template has no heading for risk or for undoing the change, put that part under How to verify, or the template's nearest equivalent.
 
