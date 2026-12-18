@@ -9,7 +9,7 @@ hooks:
           command: "sh -c 'g=$HOME/.claude/skills/writing-pull-requests/scripts/prose-tells-guard.sh; [ -x \"$g\" ] && exec \"$g\"; exit 0'"
 ---
 
-<!-- Last updated: 2026-12-18T12:26+10:00 -->
+<!-- Last updated: 2026-12-18T12:39+10:00 -->
 
 # Writing pull requests
 
@@ -37,7 +37,7 @@ where the reviewer needs that name to find the code.
 
 ## Output contract
 
-**"Write the PR", "raise a PR" and "open a PR" all mean open it.** Check step 1's `PUSHABLE` verdict first. On `PUSHABLE: NO`, say why in one line and stop, because the missing remote or the failed auth is what the user fixes first. Otherwise run `gh pr create --title "<title>" --body-file <file>`, or `gh pr edit` where step 1 found a PR already open, and reply with the URL.
+**"Write the PR", "raise a PR" and "open a PR" all mean open it.** Check step 1's `PUSHABLE` verdict first. On `PUSHABLE: NO`, say why in one line and stop, because the missing remote or the failed auth is what the user fixes first. Otherwise run `gh pr create --title "<title>" --body-file <file>`, or `gh pr edit` where step 1 found a PR already open, and reply with the URL. Both take `--attach './shot.png#Alt text'` for each image the body references as `![alt](./shot.png)`: gh uploads it and rewrites the reference, resolving the path from the body file's directory.
 
 **Ask before opening where the body needs a reason only the user can give.** That is a Why the diff, the commits and the conversation do not hold, or step 4's reason for shipping several concerns as one. Ask before running `gh pr create` or `gh pr edit`, and open it once they answer. A PR opened without the reason reaches reviewers with the gap already in it.
 
@@ -104,7 +104,7 @@ A commit message stays a label. A commit that grows into three paragraphs is a P
 
 Open the file and read it. The script prints its headings, and the headings are the least of it. The instruction for each section sits in an HTML comment beneath it, and that is where a team states what it wants and what will reject the PR.
 
-Its sections replace the ones below, in its order, under its headings, including any rule it states about the title. Fill every one. Where a section does not apply, say why in one bullet rather than deleting the heading: a missing heading reads as an oversight, an answered one reads as a decision. One exception: a section only a human can supply, such as screenshots, a recording or a demo link. Leave the heading with nothing beneath it. Prose explaining why you attached no screenshot is addressed to the person who has to attach it, and it occupies the space the screenshot goes in.
+Its sections replace the ones below, in its order, under its headings, including any rule it states about the title. Fill every one. Where a section does not apply, say why in one bullet rather than deleting the heading: a missing heading reads as an oversight, an answered one reads as a decision. One exception: a section only a human can supply, such as a recording on a device, a demo link, or a screenshot of something you cannot render. Leave the heading with nothing beneath it. Screenshots you can render are not that exception: capture them from the base branch and this one, at the same state and width, and attach them with `--attach`. Prose explaining why you attached no screenshot is addressed to the person who has to attach it, and it occupies the space the screenshot goes in.
 
 The sections below are the fallback for a repo with no template. They are also the standard for what the content under a template's headings has to do, whatever those headings are called. Write bullets under a template's headings too.
 
