@@ -6,12 +6,12 @@
 	"plugins": [
 		{
 			"name": "stuartshields-skills",
-			"description": "Five working skills for Claude Code: handoff between sessions, audit-versus-fix discipline for reviews, and writing documentation, docblocks and pull requests. Advisory hooks check prose, comments and handoff length, and a gate loads the docblock skill before a comment is written.",
+			"description": "Six working skills for Claude Code: handoff between sessions, audit-versus-fix discipline for reviews, and writing documentation, docblocks, pull requests and interface copy. Advisory hooks check prose, comments and handoff length, and a gate loads the docblock skill before a comment is written.",
 			"source": "./",
 			"version": "1.0.0",
 			"homepage": "https://github.com/stuartshields/stuartshields-skills",
 			"license": "MIT",
-			"keywords": ["skills", "handoff", "context", "session", "continuity", "code-review", "documentation", "docblocks", "pull-requests", "prose"]
+			"keywords": ["skills", "handoff", "context", "session", "continuity", "code-review", "documentation", "docblocks", "pull-requests", "prose", "ui-copy"]
 		}
 	]
 }

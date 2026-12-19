@@ -1,6 +1,6 @@
 # stuartshields-skills
 
-Five working skills for Claude Code in one plugin, with the hooks that keep them honest. I built them after the same three failures kept recurring in my own sessions. A review would quietly fix things, documentation read as generated, and the handoff file grew into a changelog.
+Six working skills for Claude Code in one plugin, with the hooks that keep them honest. I built them after the same three failures kept recurring in my own sessions. A review would quietly fix things, documentation read as generated, and the handoff file grew into a changelog.
 
 | Skill | Use it when | Ships |
 |---|---|---|
@@ -9,6 +9,7 @@ Five working skills for Claude Code in one plugin, with the hooks that keep them
 | `writing-documentation` | you write or rewrite a README, a docs page or a skill body | a prose hook, a style-guide comparison, three reader tests |
 | `writing-docblocks` | you add or fix a PHPDoc, JSDoc, TSDoc or SassDoc block | per-language tag order, a `@param` checker, and a comment hook |
 | `writing-pull-requests` | you write a pull request title and body | a context script that prints a push and size verdict, and the same prose hook |
+| `writing-ui-copy` | you write or change a label, alert, error, empty state or permission string | Apple HIG and Apple Style Guide rules, each quoted with its page and the date it was read |
 
 Installed as a plugin, every skill is namespaced, so `/stuartshields-skills:handoff` invokes the first one directly. Installed with the skills CLI, it is plain `/handoff`. Either way, Claude also picks each one up from the phrases in its description.
 
@@ -44,7 +45,7 @@ claude --plugin-dir /path/to/stuartshields-skills
 npx skills add stuartshields/stuartshields-skills -g
 ```
 
-That installs all five into `~/.claude/skills/`. Drop `-g` to install into the current project's `.claude/skills/` instead, or add `--skill handoff` to take one. The CLI symlinks by default; pass `--copy` for a standalone copy. Each skill installs on its own. `writing-pull-requests` shares a word list, a scanner and a prose hook with `writing-documentation`, held in this repository as symlinks. The CLI resolves a symlink to the file it points at, so `--skill writing-pull-requests` on its own still lands real files.
+That installs all six into `~/.claude/skills/`. Drop `-g` to install into the current project's `.claude/skills/` instead, or add `--skill handoff` to take one. The CLI symlinks by default; pass `--copy` for a standalone copy. Each skill installs on its own. `writing-pull-requests` shares a word list, a scanner and a prose hook with `writing-documentation`, held in this repository as symlinks. The CLI resolves a symlink to the file it points at, so `--skill writing-pull-requests` on its own still lands real files.
 
 ## Requirements
 
