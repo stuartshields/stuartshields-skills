@@ -1,7 +1,7 @@
 {
 	"name": "stuartshields-skills",
 	"version": "1.0.0",
-	"description": "Five working skills for Claude Code: handoff between sessions, audit-versus-fix discipline for reviews, and writing documentation, docblocks and pull requests. Advisory hooks check prose, comments and handoff length, and a gate loads the docblock skill before a comment is written.",
+	"description": "Six working skills for Claude Code: handoff between sessions, audit-versus-fix discipline for reviews, and writing documentation, docblocks, pull requests and interface copy. Advisory hooks check prose, comments and handoff length, and a gate loads the docblock skill before a comment is written.",
 	"author": {
 		"name": "Stuart Shields"
 	},
@@ -15,5 +15,5 @@
 			"description": "Comma-separated globs, relative to the project root, that get a prose check before writing-documentation is invoked. Leave empty for README.md, CONTRIBUTING.md, docs/** and **/SKILL.md."
 		}
 	},
-	"keywords": ["skills", "handoff", "context", "session", "continuity", "code-review", "documentation", "docblocks", "pull-requests", "prose"]
+	"keywords": ["skills", "handoff", "context", "session", "continuity", "code-review", "documentation", "docblocks", "pull-requests", "prose", "ui-copy"]
 }
