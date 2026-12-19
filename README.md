@@ -1,6 +1,6 @@
 # stuartshields-skills
 
-Six working skills for Claude Code in one plugin, with the hooks that keep them honest. I built them after the same three failures kept recurring in my own sessions. A review would quietly fix things, documentation read as generated, and the handoff file grew into a changelog.
+Six working skills for Claude Code in one plugin, with the hooks that keep them honest. I built them after the same failures kept recurring in my own sessions. A review would quietly fix things, documentation read as generated, and the handoff file grew into a changelog. In an app, a notice went to the bottom of the screen, away from what it described, and was missed.
 
 | Skill | Use it when | Ships |
 |---|---|---|
@@ -152,6 +152,14 @@ An imperative title and a body of bullets, one fact each, under three headings: 
 It ships its own copy of the prose hook and the word list, so a session that invokes only this skill still gets the check on Markdown writes. The copies are kept identical to the `writing-documentation` ones by that skill's selftest.
 
 The size thresholds are 100 lines comfortable and 1000 too large, with spread counted separately. It never pushes or opens a pull request unless you ask in the same turn.
+
+## `writing-ui-copy`
+
+For text a person reads in an app: a button label, an alert, an error, an empty state, a setting, hint text, or a permission purpose string such as `NSCameraUsageDescription`. It starts from the words the app already ships, then picks how the message arrives before writing it. A routine success the screen already shows gets no message at all, and a notice sits next to what it describes.
+
+`references/apple.md` quotes every rule verbatim, with its page and the date it was read. The rules come from the Human Interface Guidelines pages on writing, alerts, feedback and privacy, and from the June 2026 Apple Style Guide. That is where "iPhone is getting hot" beats "The iPhone is getting hot", and "Unable to load content" beats "We're having trouble loading this content". The app's own glossary, spelling and style guide win where they disagree, and the skill names each place they do.
+
+It ships no hook and no script. When a string changes, it asks for any test pinning the old wording to change in the same edit.
 
 ## Licence
 
